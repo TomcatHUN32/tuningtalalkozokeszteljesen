@@ -10,7 +10,7 @@ export default function FAQModal({ open, onClose }) {
   const faqs = [
     {
       q: "Hogyan regisztrálhatok?",
-      a: "A regisztrációhoz kattints a regisztráció gombra és töltsd ki az adatokat."
+      a: "A regisztrációhoz kattints a regisztráció gombra és töltsd ki az adatokat. Regisztráció után, erősítsd meg az e-mail címed, mert ha ezt nem teszed meg, másodjára nem fogsz tudni belépni."
     },
     {
       q: "Hogyan hozhatok létre eseményt?",
@@ -22,8 +22,23 @@ export default function FAQModal({ open, onClose }) {
     },
     {
       q: "Hogyan jelölhetek ismerősöket?",
-      a: "Nyisd meg a profiljukat és kattints az ismerős jelölés gombra."
-    }
+      a: "A keresés mezőben keres a becenevére, és jelöld be."
+    },
+    {
+      q: "Hogyan tölthetem fel a tárcámat?",
+      a: "Lépj a tárcádra, és ott indíts feltöltést."
+    },
+    {
+      q: "Milyen fizetési lehetőség van?",
+      a: "Jelenleg még most csak PayPal fizetéssel lehetséges a tárcádat feltölteni."
+    },
+    {
+      q: "Mennyi idő mire megérkezik a tárcámra a feltöltött összeg?",
+      a: "24 órán belül kerül jóváírásra, miután az admin ellenőrizte a fizetésedet, és a közleménybe be írtad a közleményed szövegét!"
+    },
+
+
+	
   ];
 
   return (

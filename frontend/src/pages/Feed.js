@@ -269,8 +269,8 @@ export const Feed = () => {
     <div className="min-h-screen w-full overflow-x-hidden bg-background">
       <Header />
 
-      <div className="mx-auto max-w-7xl px-4 py-4 md:py-8">
-        <div className="grid w-full min-w-0 grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="mx-auto max-w-7xl px-3 py-4 sm:px-4 md:py-8">
+        <div className="grid w-full min-w-0 grid-cols-1 items-start gap-6 lg:grid-cols-12">
           <div className="min-w-0 space-y-6 lg:col-span-8">
             <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/20 bg-orange-500/10 px-4 py-1 text-xs uppercase tracking-[0.25em] text-orange-300">
               <Flame className="h-3.5 w-3.5 shrink-0" />
@@ -296,7 +296,7 @@ export const Feed = () => {
                   {imageBase64 && (
                     <img
                       src={imageBase64}
-                      className="w-full max-h-[420px] rounded-xl border border-white/10 object-cover"
+                      className="w-full max-w-full max-h-[420px] rounded-xl border border-white/10 object-cover"
                       alt="preview"
                     />
                   )}
@@ -311,7 +311,7 @@ export const Feed = () => {
                       />
 
                       <div className="flex items-center gap-2 rounded-lg border border-white/5 bg-zinc-800 px-4 py-2 transition hover:bg-zinc-700">
-                        <ImageIcon className="h-4 w-4" />
+                        <ImageIcon className="h-4 w-4 shrink-0" />
                         Kép
                       </div>
                     </label>
@@ -320,7 +320,7 @@ export const Feed = () => {
                       type="submit"
                       className="bg-primary hover:bg-orange-600 sm:ml-auto"
                     >
-                      <Send className="mr-2 h-4 w-4" />
+                      <Send className="mr-2 h-4 w-4 shrink-0" />
                       Közzététel
                     </Button>
                   </div>
@@ -358,7 +358,7 @@ export const Feed = () => {
 
                             {post.user_id === user?.user_id && (
                               <span className="flex items-center gap-1 text-xs text-orange-400">
-                                <BadgeCheck className="h-3 w-3" />
+                                <BadgeCheck className="h-3 w-3 shrink-0" />
                                 Te
                               </span>
                             )}
@@ -396,7 +396,7 @@ export const Feed = () => {
                       >
                         <img
                           src={post.image_base64}
-                          className="h-auto max-h-[420px] w-full rounded-xl object-cover transition hover:opacity-95"
+                          className="h-auto max-h-[420px] w-full max-w-full rounded-xl object-cover transition hover:opacity-95"
                           alt="post"
                         />
                       </button>
@@ -408,7 +408,7 @@ export const Feed = () => {
                         className="flex items-center gap-2 text-zinc-400 hover:text-orange-400"
                         type="button"
                       >
-                        <ThumbsUp className="h-4 w-4" />
+                        <ThumbsUp className="h-4 w-4 shrink-0" />
                         {post.reaction_count}
                       </button>
 
@@ -417,7 +417,7 @@ export const Feed = () => {
                         className="flex items-center gap-2 text-zinc-400 hover:text-orange-400"
                         type="button"
                       >
-                        <MessageCircle className="h-4 w-4" />
+                        <MessageCircle className="h-4 w-4 shrink-0" />
                         {post.comment_count}
                       </button>
                     </div>
@@ -437,12 +437,12 @@ export const Feed = () => {
                                 </AvatarFallback>
                               </Avatar>
 
-                              <div className="relative min-w-0 flex-1 rounded-xl bg-zinc-800 p-3">
+                              <div className="relative min-w-0 flex-1 rounded-xl bg-zinc-800 p-3 break-words">
                                 <p className="pr-8 text-sm font-semibold text-white break-words">
                                   {comment.username}
                                 </p>
 
-                                <p className="text-sm break-words text-zinc-300">
+                                <p className="text-sm break-words whitespace-pre-wrap text-zinc-300">
                                   {comment.content}
                                 </p>
 
@@ -480,7 +480,7 @@ export const Feed = () => {
                                 [post.post_id]: e.target.value
                               }))
                             }
-                            className="bg-zinc-950 border-zinc-800 text-white"
+                            className="w-full max-w-full resize-none border-zinc-800 bg-zinc-950 text-white"
                           />
 
                           <Button
@@ -520,15 +520,15 @@ export const Feed = () => {
                       </h4>
 
                       <div className="mt-2 flex gap-2 text-xs text-zinc-400">
-                        <Calendar className="h-3 w-3" />
+                        <Calendar className="h-3 w-3 shrink-0" />
                         {format(new Date(event.date), "MMM d.", {
                           locale: hu
                         })}
                       </div>
 
                       <div className="flex gap-2 text-xs text-zinc-400">
-                        <MapPin className="h-3 w-3" />
-                        {event.city}
+                        <MapPin className="h-3 w-3 shrink-0" />
+                        <span className="break-words">{event.city}</span>
                       </div>
                     </div>
                   ))
@@ -553,7 +553,7 @@ export const Feed = () => {
             <div className="flex min-h-0 items-center justify-center bg-black md:h-[95vh]">
               <img
                 src={openPost.image_base64}
-                className="h-auto max-h-[42dvh] w-full object-contain sm:max-h-[50vh] md:h-full md:max-h-[95vh]"
+                className="h-auto max-h-[40vh] w-full object-contain sm:max-h-[50vh] md:h-full md:max-h-[95vh]"
                 alt="full post"
               />
             </div>
@@ -574,7 +574,7 @@ export const Feed = () => {
 
                       {openPost.user_id === user?.user_id && (
                         <span className="flex items-center gap-1 text-xs text-orange-400">
-                          <BadgeCheck className="h-3 w-3" />
+                          <BadgeCheck className="h-3 w-3 shrink-0" />
                           Te
                         </span>
                       )}
@@ -620,13 +620,13 @@ export const Feed = () => {
                   className="flex items-center gap-2 text-zinc-400 hover:text-orange-400"
                   type="button"
                 >
-                  <ThumbsUp className="h-4 w-4" />
+                  <ThumbsUp className="h-4 w-4 shrink-0" />
                   {posts.find((p) => p.post_id === openPost.post_id)
                     ?.reaction_count ?? openPost.reaction_count}
                 </button>
 
                 <div className="flex items-center gap-2 text-zinc-400">
-                  <MessageCircle className="h-4 w-4" />
+                  <MessageCircle className="h-4 w-4 shrink-0" />
                   {posts.find((p) => p.post_id === openPost.post_id)
                     ?.comment_count ?? openPost.comment_count}
                 </div>
@@ -647,12 +647,12 @@ export const Feed = () => {
                           </AvatarFallback>
                         </Avatar>
 
-                        <div className="relative min-w-0 flex-1 rounded-xl bg-zinc-800 p-3">
+                        <div className="relative min-w-0 flex-1 rounded-xl bg-zinc-800 p-3 break-words">
                           <p className="pr-8 text-sm font-semibold text-white break-words">
                             {comment.username}
                           </p>
 
-                          <p className="text-sm break-words text-zinc-300">
+                          <p className="text-sm break-words whitespace-pre-wrap text-zinc-300">
                             {comment.content}
                           </p>
 
@@ -682,7 +682,7 @@ export const Feed = () => {
                 </div>
               </div>
 
-              <div className="border-t border-white/10 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+              <div className="border-t border-white/10 bg-zinc-900 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
                 <div className="flex flex-col gap-2 sm:flex-row">
                   <Textarea
                     placeholder="Írj kommentet..."
@@ -693,7 +693,7 @@ export const Feed = () => {
                         [openPost.post_id]: e.target.value
                       }))
                     }
-                    className="min-h-[90px] bg-zinc-950 border-zinc-800 text-white"
+                    className="min-h-[90px] w-full max-w-full resize-none border-zinc-800 bg-zinc-950 text-white"
                   />
 
                   <Button
